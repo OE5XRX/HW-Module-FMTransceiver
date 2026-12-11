@@ -8,10 +8,16 @@ description: FM-Schmalband-Transceiver für 2 m (VHF) oder 70 cm (UHF) auf Basis
 # FM Transceiver PCB
 
 <table>
-  <tr><th>Top</th><th>Bottom</th></tr>
+  <tr><th></th><th>2 m (SA818V)</th><th>70 cm (SA818U)</th></tr>
   <tr>
-    <td><img src="{{ site.data.project.name }}-3D_top.png?dummy={{ site.data['hash'] }}" alt="top" /></td>
-    <td><img src="{{ site.data.project.name }}-3D_bottom.png?dummy={{ site.data['hash'] }}" alt="bottom" /></td>
+    <th>Top</th>
+    <td><img src="2m/{{ site.data.project.name }}-2m-3D_top.png?dummy={{ site.data['hash'] }}" alt="2 m top" /></td>
+    <td><img src="70cm/{{ site.data.project.name }}-70cm-3D_top.png?dummy={{ site.data['hash'] }}" alt="70 cm top" /></td>
+  </tr>
+  <tr>
+    <th>Bottom</th>
+    <td><img src="2m/{{ site.data.project.name }}-2m-3D_bottom.png?dummy={{ site.data['hash'] }}" alt="2 m bottom" /></td>
+    <td><img src="70cm/{{ site.data.project.name }}-70cm-3D_bottom.png?dummy={{ site.data['hash'] }}" alt="70 cm bottom" /></td>
   </tr>
 </table>
 
@@ -195,9 +201,24 @@ Nach Bestückung (mit Bus + CM4 verbunden):
 
 ## Daten
 
-- [Schaltplan]({{ site.data.project.name }}-schematic.pdf)
-- [BOM]({{ site.data.project.name }}-bom.html)
-- [iBOM]({{ site.data.project.name }}-ibom.html)
-- [JLCPCB fabrication & stencil](JLCPCB/{{ site.data.project.name }}-_JLCPCB_compress.zip)
-- [JLCPCB Bom](JLCPCB/{{ site.data.project.name }}_bom_jlc.csv)
-- [JLCPCB Pick&Place](JLCPCB/{{ site.data.project.name }}_cpl_jlc.csv)
+Das Design hat zwei KiCad-Varianten mit identischer Leiterplatte, die sich nur in der Bestückung unterscheiden: **2m** = `SA818V` + `LFCN-180`, **70cm** = `SA818U` + `LFCN-490`. Jede Variante hat eigene Schaltplan-, BOM- und Fertigungsdaten.
+
+### 2 m (SA818V + LFCN-180)
+
+- [Schaltplan](2m/{{ site.data.project.name }}-2m-schematic.pdf)
+- [BOM](2m/{{ site.data.project.name }}-2m-bom.html)
+- [iBOM](2m/{{ site.data.project.name }}-2m-ibom.html)
+- [3D-Modell (STEP)](2m/{{ site.data.project.name }}-2m-3D.step)
+- [JLCPCB fabrication & stencil](2m/JLCPCB/{{ site.data.project.name }}-2m-_JLCPCB_compress.zip)
+- [JLCPCB Bom](2m/JLCPCB/{{ site.data.project.name }}-2m_bom_jlc.csv)
+- [JLCPCB Pick&Place](2m/JLCPCB/{{ site.data.project.name }}-2m_cpl_jlc.csv)
+
+### 70 cm (SA818U + LFCN-490)
+
+- [Schaltplan](70cm/{{ site.data.project.name }}-70cm-schematic.pdf)
+- [BOM](70cm/{{ site.data.project.name }}-70cm-bom.html)
+- [iBOM](70cm/{{ site.data.project.name }}-70cm-ibom.html)
+- [3D-Modell (STEP)](70cm/{{ site.data.project.name }}-70cm-3D.step)
+- [JLCPCB fabrication & stencil](70cm/JLCPCB/{{ site.data.project.name }}-70cm-_JLCPCB_compress.zip)
+- [JLCPCB Bom](70cm/JLCPCB/{{ site.data.project.name }}-70cm_bom_jlc.csv)
+- [JLCPCB Pick&Place](70cm/JLCPCB/{{ site.data.project.name }}-70cm_cpl_jlc.csv)

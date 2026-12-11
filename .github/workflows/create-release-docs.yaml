@@ -7,3 +7,5 @@ jobs:
   build:
     uses: OE5XRX/HW-Module-CI/.github/workflows/create-release-docs.yaml@main
     secrets: inherit
+    with:
+      variants: "2m,70cm"
