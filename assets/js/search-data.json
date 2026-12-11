@@ -1,7 +1,7 @@
 {"0": {
     "doc": "FM Transceiver",
     "title": "FM Transceiver PCB",
-    "content": "| Top | Bottom | . | | . ",
+    "content": "| | 2 m (SA818V) | 70 cm (SA818U) | . | Top | | | . | Bottom | | | . ",
     "url": "/#fm-transceiver-pcb",
     
     "relUrl": "/#fm-transceiver-pcb"
@@ -92,7 +92,7 @@
   },"13": {
     "doc": "FM Transceiver",
     "title": "Daten",
-    "content": ". | Schaltplan | BOM | iBOM | JLCPCB fabrication &amp; stencil | JLCPCB Bom | JLCPCB Pick&amp;Place | . ",
+    "content": "Das Design hat zwei KiCad-Varianten mit identischer Leiterplatte, die sich nur in der Bestückung unterscheiden: 2m = SA818V + LFCN-180, 70cm = SA818U + LFCN-490. Jede Variante hat eigene Schaltplan-, BOM- und Fertigungsdaten. 2 m (SA818V + LFCN-180) . | Schaltplan | BOM | iBOM | 3D-Modell (STEP) | JLCPCB fabrication &amp; stencil | JLCPCB Bom | JLCPCB Pick&amp;Place | . 70 cm (SA818U + LFCN-490) . | Schaltplan | BOM | iBOM | 3D-Modell (STEP) | JLCPCB fabrication &amp; stencil | JLCPCB Bom | JLCPCB Pick&amp;Place | . ",
     "url": "/#daten",
     
     "relUrl": "/#daten"
