@@ -3721,6 +3721,28 @@
 				)
 			)
 		)
+		(property "MPN" ""
+			(at 60.96 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MANUFACTURER" "G-NiceRF"
+			(at 60.96 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "SnapEDA_Link" ""
 			(at 60.96 85.09 0)
 			(hide yes)
@@ -3777,7 +3799,11 @@
 						(name "2m")
 						(field
 							(name "LCSC")
-							(value "C51897911")
+							(value "")
+						)
+						(field
+							(name "MPN")
+							(value "SA818S-V")
 						)
 						(field
 							(name "Value")
@@ -3788,7 +3814,11 @@
 						(name "70cm")
 						(field
 							(name "LCSC")
-							(value "C3001549")
+							(value "")
+						)
+						(field
+							(name "MPN")
+							(value "SA818S-U")
 						)
 						(field
 							(name "Value")
