@@ -3777,22 +3777,22 @@
 						(name "2m")
 						(field
 							(name "LCSC")
-							(value "C3001504")
+							(value "C51897911")
 						)
 						(field
 							(name "Value")
-							(value "SA818V")
+							(value "SA818S-V")
 						)
 					)
 					(variant
 						(name "70cm")
 						(field
 							(name "LCSC")
-							(value "C3001507")
+							(value "C3001549")
 						)
 						(field
 							(name "Value")
-							(value "SA818U")
+							(value "SA818S-U")
 						)
 					)
 				)
