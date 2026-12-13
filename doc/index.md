@@ -8,7 +8,7 @@ description: FM-Schmalband-Transceiver für 2 m (VHF) oder 70 cm (UHF) auf Basis
 # FM Transceiver PCB
 
 <table>
-  <tr><th></th><th>2 m (SA818V)</th><th>70 cm (SA818U)</th></tr>
+  <tr><th></th><th>2 m (SA818S-V)</th><th>70 cm (SA818S-U)</th></tr>
   <tr>
     <th>Top</th>
     <td><img src="2m/{{ site.data.project.name }}-2m-3D_top.png?dummy={{ site.data['hash'] }}" alt="2 m top" /></td>
@@ -23,7 +23,7 @@ description: FM-Schmalband-Transceiver für 2 m (VHF) oder 70 cm (UHF) auf Basis
 
 ## Übersicht
 
-FM-Schmalband-Transceiver auf Basis des **SA818**-Moduls für die Amateurfunkbänder **2 m (144 – 174 MHz)** *oder* **70 cm (400 – 480 MHz)**. Bestückbar in beiden Varianten — abhängig vom verlöteten SA818-Chip (`SA818V` für VHF / `SA818U` für UHF) und dem dazu passenden Mini-Circuits-Tiefpassfilter (`LFCN-180` für VHF / `LFCN-490` für UHF; identischer FV1206-Footprint).
+FM-Schmalband-Transceiver auf Basis des **SA818**-Moduls für die Amateurfunkbänder **2 m (144 – 174 MHz)** *oder* **70 cm (400 – 480 MHz)**. Bestückbar in beiden Varianten — abhängig vom verlöteten SA818-Chip (`SA818S-V` für VHF / `SA818S-U` für UHF) und dem dazu passenden Mini-Circuits-Tiefpassfilter (`LFCN-180` für VHF / `LFCN-490` für UHF; identischer FV1206-Footprint).
 
 Zwischen SA818 und CM4 sitzt ein **STM32U575** Mikrocontroller. Er stellt sich am USB als **Composite Device** vor und sieht für das CM4-Linux aus wie:
 
@@ -41,7 +41,7 @@ flowchart LR
     CM4 <-->|"USB 2.0<br/>(UAC2 + CDC + DFU)"| ESD["USBLC6-2SC6<br/>ESD"]
     ESD <--> STM32["STM32U575CITx"]
 
-    STM32 -->|"UART RX/TX<br/>AT-Kommandos"| SA["SA818V/U"]
+    STM32 -->|"UART RX/TX<br/>AT-Kommandos"| SA["SA818S-V/U"]
     STM32 -->|"DAC (TX-Audio)"| MICF["DAC→MIC_IN<br/>Filter"]
     MICF --> SA
     SA -->|"AF_OUT (RX-Audio)"| AFF["AF_OUT→ADC<br/>Filter"]
@@ -64,8 +64,8 @@ Die Platine ist für beide Amateurfunk-Bänder ausgelegt; bestückungsabhängig:
 
 | Variante | SA818-Chip | LPF-Bestückung (FL101) | Band |
 | -------- | ---------- | ---------------------- | ---- |
-| **2 m / VHF** | `SA818V` | `LFCN-180` | 144 – 174 MHz |
-| **70 cm / UHF** | `SA818U` | `LFCN-490` | 400 – 480 MHz |
+| **2 m / VHF** | `SA818S-V` | `LFCN-180` | 144 – 174 MHz |
+| **70 cm / UHF** | `SA818S-U` | `LFCN-490` | 400 – 480 MHz |
 
 Es gibt nur **einen einzigen Filter-Footprint** (FL101 — Mini-Circuits FV1206) auf der Platine. Je nach SA818-Bestückung wird das passende LFCN-Bauteil eingelötet.
 
@@ -142,7 +142,7 @@ Audio läuft vollständig analog zwischen SA818 und STM32 (DAC/ADC im STM32) —
 
 | Bauteil | Funktion |
 | ------- | -------- |
-| **SA818V / SA818U** (U101) | FM-Schmalband-Transceiver-Modul (1 W TX-Leistung). Bestückung je nach Band. |
+| **SA818S-V / SA818S-U** (U101) | FM-Schmalband-Transceiver-Modul (1 W TX-Leistung). Bestückung je nach Band. |
 | **STM32U575CITx** (U201) | Cortex-M33 USB-Bridge. UAC2 + CDC + DFU Composite Device. |
 | **TLV73333PQDBVRQ1** (U203) | Automotive-grade (-Q1) 3.3 V LDO — Versorgung für STM32 + Peripherie. |
 | **USBLC6-2SC6** (U204) | USB-ESD-Schutz auf den D±-Leitungen vor STM32. |
@@ -201,9 +201,9 @@ Nach Bestückung (mit Bus + CM4 verbunden):
 
 ## Daten
 
-Das Design hat zwei KiCad-Varianten mit identischer Leiterplatte, die sich nur in der Bestückung unterscheiden: **2m** = `SA818V` + `LFCN-180`, **70cm** = `SA818U` + `LFCN-490`. Jede Variante hat eigene Schaltplan-, BOM- und Fertigungsdaten.
+Das Design hat zwei KiCad-Varianten mit identischer Leiterplatte, die sich nur in der Bestückung unterscheiden: **2m** = `SA818S-V` + `LFCN-180`, **70cm** = `SA818S-U` + `LFCN-490`. Jede Variante hat eigene Schaltplan-, BOM- und Fertigungsdaten.
 
-### 2 m (SA818V + LFCN-180)
+### 2 m (SA818S-V + LFCN-180)
 
 - [Schaltplan](2m/{{ site.data.project.name }}-2m-schematic.pdf)
 - [BOM](2m/{{ site.data.project.name }}-2m-bom.html)
@@ -213,7 +213,7 @@ Das Design hat zwei KiCad-Varianten mit identischer Leiterplatte, die sich nur i
 - [JLCPCB Bom](2m/JLCPCB/{{ site.data.project.name }}-2m_bom_jlc.csv)
 - [JLCPCB Pick&Place](2m/JLCPCB/{{ site.data.project.name }}-2m_cpl_jlc.csv)
 
-### 70 cm (SA818U + LFCN-490)
+### 70 cm (SA818S-U + LFCN-490)
 
 - [Schaltplan](70cm/{{ site.data.project.name }}-70cm-schematic.pdf)
 - [BOM](70cm/{{ site.data.project.name }}-70cm-bom.html)
