@@ -1,28 +1,28 @@
 {"0": {
     "doc": "FM Transceiver",
     "title": "FM Transceiver PCB",
-    "content": "| | 2 m (SA818V) | 70 cm (SA818U) | . | Top | | | . | Bottom | | | . ",
+    "content": "| | 2 m (SA818S-V) | 70 cm (SA818S-U) | . | Top | | | . | Bottom | | | . ",
     "url": "/#fm-transceiver-pcb",
     
     "relUrl": "/#fm-transceiver-pcb"
   },"1": {
     "doc": "FM Transceiver",
     "title": "Übersicht",
-    "content": "FM-Schmalband-Transceiver auf Basis des SA818-Moduls für die Amateurfunkbänder 2 m (144 – 174 MHz) oder 70 cm (400 – 480 MHz). Bestückbar in beiden Varianten — abhängig vom verlöteten SA818-Chip (SA818V für VHF / SA818U für UHF) und dem dazu passenden Mini-Circuits-Tiefpassfilter (LFCN-180 für VHF / LFCN-490 für UHF; identischer FV1206-Footprint). Zwischen SA818 und CM4 sitzt ein STM32U575 Mikrocontroller. Er stellt sich am USB als Composite Device vor und sieht für das CM4-Linux aus wie: . | UAC2 (USB Audio Class 2) — TX-Audio strömt vom CM4 als Audio-Sink in den STM32-DAC und von dort als analoges Signal zum SA818-Mic-Input. RX-Audio läuft umgekehrt: SA818-AF_OUT → STM32-ADC → über UAC2 als Audio-Source zurück ans CM4. | CDC ACM (Virtual COM Port) — PTT, Squelch-Read, Frequenz, Power-Level usw. werden vom CM4 als ASCII-Kommandos über /dev/ttyACM* gesetzt. | DFU (Device Firmware Upgrade) — STM32-Firmware kann über USB neu geflasht werden, ohne SWD-Adapter und ohne BOOT0-Hardware-Jumper. | . Das Modul belegt einen der vier Slots auf dem BusBoard. Die Kommunikation zum CM4 läuft ausschließlich über USB (USB-Pair am Bus-Stecker, durch den FE1.1s-Hub auf dem BusBoard); I²C, UART und GPIO-Pins des Bus-Steckers sind NICHT genutzt. ",
+    "content": "FM-Schmalband-Transceiver auf Basis des SA818-Moduls für die Amateurfunkbänder 2 m (144 – 174 MHz) oder 70 cm (400 – 480 MHz). Bestückbar in beiden Varianten — abhängig vom verlöteten SA818-Chip (SA818S-V für VHF / SA818S-U für UHF) und dem dazu passenden Mini-Circuits-Tiefpassfilter (LFCN-180 für VHF / LFCN-490 für UHF; identischer FV1206-Footprint). Zwischen SA818 und CM4 sitzt ein STM32U575 Mikrocontroller. Er stellt sich am USB als Composite Device vor und sieht für das CM4-Linux aus wie: . | UAC2 (USB Audio Class 2) — TX-Audio strömt vom CM4 als Audio-Sink in den STM32-DAC und von dort als analoges Signal zum SA818-Mic-Input. RX-Audio läuft umgekehrt: SA818-AF_OUT → STM32-ADC → über UAC2 als Audio-Source zurück ans CM4. | CDC ACM (Virtual COM Port) — PTT, Squelch-Read, Frequenz, Power-Level usw. werden vom CM4 als ASCII-Kommandos über /dev/ttyACM* gesetzt. | DFU (Device Firmware Upgrade) — STM32-Firmware kann über USB neu geflasht werden, ohne SWD-Adapter und ohne BOOT0-Hardware-Jumper. | . Das Modul belegt einen der vier Slots auf dem BusBoard. Die Kommunikation zum CM4 läuft ausschließlich über USB (USB-Pair am Bus-Stecker, durch den FE1.1s-Hub auf dem BusBoard); I²C, UART und GPIO-Pins des Bus-Steckers sind NICHT genutzt. ",
     "url": "/#%C3%BCbersicht",
     
     "relUrl": "/#übersicht"
   },"2": {
     "doc": "FM Transceiver",
     "title": "Block-Diagramm",
-    "content": "flowchart LR CM4[\"CM4&lt;br/&gt;(via BusBoard FE1.1s)\"] CM4 &lt;--&gt;|\"USB 2.0&lt;br/&gt;(UAC2 + CDC + DFU)\"| ESD[\"USBLC6-2SC6&lt;br/&gt;ESD\"] ESD &lt;--&gt; STM32[\"STM32U575CITx\"] STM32 --&gt;|\"UART RX/TX&lt;br/&gt;AT-Kommandos\"| SA[\"SA818V/U\"] STM32 --&gt;|\"DAC (TX-Audio)\"| MICF[\"DAC→MIC_IN&lt;br/&gt;Filter\"] MICF --&gt; SA SA --&gt;|\"AF_OUT (RX-Audio)\"| AFF[\"AF_OUT→ADC&lt;br/&gt;Filter\"] AFF --&gt;|\"ADC\"| STM32 STM32 --&gt;|\"GPIO1: PTT\"| PDR[\"Pin-Driver&lt;br/&gt;(MOSFET/NPN)\"] STM32 --&gt;|\"GPIO2: PD\"| PDR STM32 --&gt;|\"GPIO3: H/L\"| PDR PDR --&gt; SA SA --&gt;|\"SQUELCH\"| PDR PDR --&gt;|\"GPIO4\"| STM32 SA --&gt;|\"RF-Out\"| LPF[\"LPF FL101&lt;br/&gt;(LFCN-180 = 2m,&lt;br/&gt;LFCN-490 = 70cm)\"] LPF --&gt; ANT([\"Antenne&lt;br/&gt;SMA edge\"]) STM32 -.-&gt;|\"I²C intern\"| EEP[\"CAT24C32&lt;br/&gt;4 KByte EEPROM\"] . ",
+    "content": "flowchart LR CM4[\"CM4&lt;br/&gt;(via BusBoard FE1.1s)\"] CM4 &lt;--&gt;|\"USB 2.0&lt;br/&gt;(UAC2 + CDC + DFU)\"| ESD[\"USBLC6-2SC6&lt;br/&gt;ESD\"] ESD &lt;--&gt; STM32[\"STM32U575CITx\"] STM32 --&gt;|\"UART RX/TX&lt;br/&gt;AT-Kommandos\"| SA[\"SA818S-V/U\"] STM32 --&gt;|\"DAC (TX-Audio)\"| MICF[\"DAC→MIC_IN&lt;br/&gt;Filter\"] MICF --&gt; SA SA --&gt;|\"AF_OUT (RX-Audio)\"| AFF[\"AF_OUT→ADC&lt;br/&gt;Filter\"] AFF --&gt;|\"ADC\"| STM32 STM32 --&gt;|\"GPIO1: PTT\"| PDR[\"Pin-Driver&lt;br/&gt;(MOSFET/NPN)\"] STM32 --&gt;|\"GPIO2: PD\"| PDR STM32 --&gt;|\"GPIO3: H/L\"| PDR PDR --&gt; SA SA --&gt;|\"SQUELCH\"| PDR PDR --&gt;|\"GPIO4\"| STM32 SA --&gt;|\"RF-Out\"| LPF[\"LPF FL101&lt;br/&gt;(LFCN-180 = 2m,&lt;br/&gt;LFCN-490 = 70cm)\"] LPF --&gt; ANT([\"Antenne&lt;br/&gt;SMA edge\"]) STM32 -.-&gt;|\"I²C intern\"| EEP[\"CAT24C32&lt;br/&gt;4 KByte EEPROM\"] . ",
     "url": "/#block-diagramm",
     
     "relUrl": "/#block-diagramm"
   },"3": {
     "doc": "FM Transceiver",
     "title": "Band-Varianten",
-    "content": "Die Platine ist für beide Amateurfunk-Bänder ausgelegt; bestückungsabhängig: . | Variante | SA818-Chip | LPF-Bestückung (FL101) | Band | . | 2 m / VHF | SA818V | LFCN-180 | 144 – 174 MHz | . | 70 cm / UHF | SA818U | LFCN-490 | 400 – 480 MHz | . Es gibt nur einen einzigen Filter-Footprint (FL101 — Mini-Circuits FV1206) auf der Platine. Je nach SA818-Bestückung wird das passende LFCN-Bauteil eingelötet. ⚠️ Wichtig: SA818-Chip und LPF-Bestückung müssen zueinander passen. Ein falsch bestückter Filter unterdrückt entweder das Nutzband oder lässt zu viele Oberwellen durch → Empfangsperformance schlecht und/oder Verstoß gegen Spektrumvorschriften. ",
+    "content": "Die Platine ist für beide Amateurfunk-Bänder ausgelegt; bestückungsabhängig: . | Variante | SA818-Chip | LPF-Bestückung (FL101) | Band | . | 2 m / VHF | SA818S-V | LFCN-180 | 144 – 174 MHz | . | 70 cm / UHF | SA818S-U | LFCN-490 | 400 – 480 MHz | . Es gibt nur einen einzigen Filter-Footprint (FL101 — Mini-Circuits FV1206) auf der Platine. Je nach SA818-Bestückung wird das passende LFCN-Bauteil eingelötet. ⚠️ Wichtig: SA818-Chip und LPF-Bestückung müssen zueinander passen. Ein falsch bestückter Filter unterdrückt entweder das Nutzband oder lässt zu viele Oberwellen durch → Empfangsperformance schlecht und/oder Verstoß gegen Spektrumvorschriften. ",
     "url": "/#band-varianten",
     
     "relUrl": "/#band-varianten"
@@ -50,7 +50,7 @@
   },"7": {
     "doc": "FM Transceiver",
     "title": "Auf der Platine verbaute Komponenten",
-    "content": "| Bauteil | Funktion | . | SA818V / SA818U (U101) | FM-Schmalband-Transceiver-Modul (1 W TX-Leistung). Bestückung je nach Band. | . | STM32U575CITx (U201) | Cortex-M33 USB-Bridge. UAC2 + CDC + DFU Composite Device. | . | TLV73333PQDBVRQ1 (U203) | Automotive-grade (-Q1) 3.3 V LDO — Versorgung für STM32 + Peripherie. | . | USBLC6-2SC6 (U204) | USB-ESD-Schutz auf den D±-Leitungen vor STM32. | . | CAT24C32 (U202) | 32 Kbit (4 KByte) I²C EEPROM. WP-Pin über JP201-Lötbrücke konfigurierbar. | . | LMR51430 (U801) | Buck-Konverter 12 V → 5 V für die SA818-Versorgung. | . | LFCN-180 oder LFCN-490 (FL101) | Mini-Circuits Tiefpass im Antennen-Pfad (Oberwellen-Unterdrückung). Eines der beiden wird in den FV1206-Footprint bestückt — LFCN-180 für 2 m, LFCN-490 für 70 cm. | . | 8 MHz Crystal | Taktquelle für den STM32U575 (Backup zum HSI). | . | Pin Driver (pin_driver / pin_driver_npn Sub-Sheets) | MOSFET- und NPN-Level-Shifter zwischen STM32-3.3-V-GPIOs und SA818. | . ",
+    "content": "| Bauteil | Funktion | . | SA818S-V / SA818S-U (U101) | FM-Schmalband-Transceiver-Modul (1 W TX-Leistung). Bestückung je nach Band. | . | STM32U575CITx (U201) | Cortex-M33 USB-Bridge. UAC2 + CDC + DFU Composite Device. | . | TLV73333PQDBVRQ1 (U203) | Automotive-grade (-Q1) 3.3 V LDO — Versorgung für STM32 + Peripherie. | . | USBLC6-2SC6 (U204) | USB-ESD-Schutz auf den D±-Leitungen vor STM32. | . | CAT24C32 (U202) | 32 Kbit (4 KByte) I²C EEPROM. WP-Pin über JP201-Lötbrücke konfigurierbar. | . | LMR51430 (U801) | Buck-Konverter 12 V → 5 V für die SA818-Versorgung. | . | LFCN-180 oder LFCN-490 (FL101) | Mini-Circuits Tiefpass im Antennen-Pfad (Oberwellen-Unterdrückung). Eines der beiden wird in den FV1206-Footprint bestückt — LFCN-180 für 2 m, LFCN-490 für 70 cm. | . | 8 MHz Crystal | Taktquelle für den STM32U575 (Backup zum HSI). | . | Pin Driver (pin_driver / pin_driver_npn Sub-Sheets) | MOSFET- und NPN-Level-Shifter zwischen STM32-3.3-V-GPIOs und SA818. | . ",
     "url": "/#auf-der-platine-verbaute-komponenten",
     
     "relUrl": "/#auf-der-platine-verbaute-komponenten"
@@ -92,7 +92,7 @@
   },"13": {
     "doc": "FM Transceiver",
     "title": "Daten",
-    "content": "Das Design hat zwei KiCad-Varianten mit identischer Leiterplatte, die sich nur in der Bestückung unterscheiden: 2m = SA818V + LFCN-180, 70cm = SA818U + LFCN-490. Jede Variante hat eigene Schaltplan-, BOM- und Fertigungsdaten. 2 m (SA818V + LFCN-180) . | Schaltplan | BOM | iBOM | 3D-Modell (STEP) | JLCPCB fabrication &amp; stencil | JLCPCB Bom | JLCPCB Pick&amp;Place | . 70 cm (SA818U + LFCN-490) . | Schaltplan | BOM | iBOM | 3D-Modell (STEP) | JLCPCB fabrication &amp; stencil | JLCPCB Bom | JLCPCB Pick&amp;Place | . ",
+    "content": "Das Design hat zwei KiCad-Varianten mit identischer Leiterplatte, die sich nur in der Bestückung unterscheiden: 2m = SA818S-V + LFCN-180, 70cm = SA818S-U + LFCN-490. Jede Variante hat eigene Schaltplan-, BOM- und Fertigungsdaten. 2 m (SA818S-V + LFCN-180) . | Schaltplan | BOM | iBOM | 3D-Modell (STEP) | JLCPCB fabrication &amp; stencil | JLCPCB Bom | JLCPCB Pick&amp;Place | . 70 cm (SA818S-U + LFCN-490) . | Schaltplan | BOM | iBOM | 3D-Modell (STEP) | JLCPCB fabrication &amp; stencil | JLCPCB Bom | JLCPCB Pick&amp;Place | . ",
     "url": "/#daten",
     
     "relUrl": "/#daten"
